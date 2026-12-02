@@ -33,14 +33,28 @@ button:hover{filter:brightness(1.1)}
 button:disabled{opacity:.6;cursor:wait}
 .note{font-size:14px;color:var(--mute);min-height:22px}
 .note.ok{color:var(--teal)}.note.err{color:#e08a82}
-.depth{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;font-family:'JetBrains Mono',monospace;font-size:13px}
-.depth h2{font:500 13px 'Space Grotesk',sans-serif;color:var(--mute);margin-bottom:14px}
-.row{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;height:22px;color:var(--mute)}
-.bar{height:12px;border-radius:2px}
-.a .bar{background:var(--ask);opacity:.75}.b .bar{background:var(--teal);opacity:.8}
-.mid{margin:8px 0;padding:6px 0;border-block:1px dashed var(--line);color:var(--text);text-align:center}
-.wall{color:var(--text)}
-.cap{margin-top:12px;font:400 13px 'Space Grotesk',sans-serif;color:var(--mute)}
+.hub{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.hub h2{font:500 13px 'Space Grotesk',sans-serif;color:var(--mute);margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;color:var(--mute)}
+.viz{height:46px;margin-bottom:8px;display:flex;align-items:flex-end;gap:3px}
+.viz.c i{flex:1;background:var(--teal);opacity:.85;border-radius:1px}
+.viz.c i.d{background:var(--ask)}
+.viz.h{display:grid;align-items:stretch;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:2px}
+.viz.h i{background:var(--teal);opacity:var(--o);border-radius:1px}
+.viz.f{flex-direction:column;justify-content:center;gap:4px;align-items:stretch}
+.viz.f div{display:flex;gap:2px;height:8px}
+.viz.f b{background:var(--ask);opacity:.8;border-radius:1px}
+.viz.f u{background:var(--teal);opacity:.85;border-radius:1px}
+.viz.b svg{width:100%;height:100%}
+.viz.a{flex-direction:column;justify-content:center;gap:5px;align-items:stretch}
+.viz.a span{display:block;height:11px;border-radius:3px;border:1px solid var(--line)}
+.viz.a span.on{border-color:var(--teal);background:rgba(45,212,196,.18)}
+.viz.p{align-items:center}
+.viz.p i{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px}
+.viz.p i:first-child{margin-left:0}
+.hub .cap{margin-top:12px;font-size:13px;color:var(--mute)}
+.shotimg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
 section{padding:64px 0;border-top:1px solid var(--line)}
 h2.t{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;margin-bottom:8px}
 .sub{color:var(--mute);max-width:56ch;margin-bottom:34px}
@@ -86,35 +100,38 @@ footer p+p{margin-top:8px}
       </form>
     </div>
 
-    <!-- Illustration of what a liquidity wall looks like. Replace with a real demo clip when you have one. -->
-    <aside class="depth" aria-label="Illustration of order book depth with a large resting order">
-      <h2>Order book depth (illustration)</h2>
-      <div class="row a"><span>101.4</span><div class="bar" style="width:18%"></div></div>
-      <div class="row a"><span>101.3</span><div class="bar" style="width:32%"></div></div>
-      <div class="row a wall"><span>101.2</span><div class="bar" style="width:92%"></div></div>
-      <div class="row a"><span>101.1</span><div class="bar" style="width:26%"></div></div>
-      <div class="row a"><span>101.0</span><div class="bar" style="width:41%"></div></div>
-      <div class="mid">100.9 last</div>
-      <div class="row b"><span>100.8</span><div class="bar" style="width:38%"></div></div>
-      <div class="row b"><span>100.7</span><div class="bar" style="width:22%"></div></div>
-      <div class="row b wall"><span>100.6</span><div class="bar" style="width:78%"></div></div>
-      <div class="row b"><span>100.5</span><div class="bar" style="width:30%"></div></div>
-      <div class="row b"><span>100.4</span><div class="bar" style="width:15%"></div></div>
-      <p class="cap">The long bars are resting order walls. The terminal reads them and checks them against order flow.</p>
+    <aside class="hub" aria-label="Illustration of the tools that live in one terminal">
+      <h2>One terminal instead of six tabs (illustration)</h2>
+      <div class="tiles">
+        <div class="tile"><div class="viz c"><i style="height:40%"></i><i style="height:55%"></i><i class=d style="height:35%"></i><i style="height:60%"></i><i style="height:80%"></i><i class=d style="height:65%"></i><i style="height:90%"></i><i style="height:75%"></i></div>Chart</div>
+        <div class="tile"><div class="viz h"><i style="--o:0.15"></i><i style="--o:0.3"></i><i style="--o:0.7"></i><i style="--o:0.9"></i><i style="--o:0.5"></i><i style="--o:0.2"></i><i style="--o:0.25"></i><i style="--o:0.8"></i><i style="--o:1"></i><i style="--o:0.6"></i><i style="--o:0.3"></i><i style="--o:0.15"></i><i style="--o:0.1"></i><i style="--o:0.4"></i><i style="--o:0.55"></i><i style="--o:0.35"></i><i style="--o:0.2"></i><i style="--o:0.1"></i></div>Heatmap</div>
+        <div class="tile"><div class="viz f"><div><b style="width:30%"></b><u style="width:55%"></u></div><div><b style="width:45%"></b><u style="width:30%"></u></div><div><b style="width:60%"></b><u style="width:20%"></u></div><div><b style="width:25%"></b><u style="width:65%"></u></div></div>Order flow</div>
+        <div class="tile"><div class="viz b"><svg viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,40 14,34 28,37 42,24 56,28 70,14 84,17 100,5" fill="none" stroke="#2dd4c4" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>Backtest</div>
+        <div class="tile"><div class="viz a"><span class="on"></span><span></span><span></span></div>Alerts</div>
+        <div class="tile"><div class="viz p"><i style="background:#2dd4c4"></i><i style="background:#c4574f"></i><i style="background:#8a98a3"></i><i style="background:#e8edf0"></i></div>Community</div>
+      </div>
+      <p class="cap">Charts, heatmaps, order flow, backtests, alerts and a community of traders in one place.</p>
     </aside>
   </header>
+
+  <section class="build">
+    <h2 class="t">Current build</h2>
+    <p class="sub">A look at the terminal as it stands today.</p>
+    <img class="shotimg" src="screenshot.png" alt="Screenshot of the current CFT Terminal build" onerror="this.closest('section').remove()">
+  </section>
 
   <section>
     <h2 class="t">What’s going in</h2>
     <p class="sub">Tools that used to live in separate tabs and scripts, brought into one terminal.</p>
     <div class="list">
-      <div class="item"><h3>Order flow and liquidity</h3><p>Footprint charts and cumulative volume delta, cross-checked against resting order walls from live order book depth.</p></div>
+      <div class="item"><h3>Order flow and liquidity</h3><p>Footprint charts, heatmaps and cumulative volume delta, cross-checked against resting order walls from live order book depth.</p></div>
       <div class="item"><h3>Backtesting</h3><p>Test an idea on historical data before risking money on it, with results you can inspect trade by trade.</p></div>
       <div class="item"><h3>Alerts and journal</h3><p>Get notified when your conditions hit, and log every trade so you can review what actually worked.</p></div>
       <div class="item"><h3>Screeners</h3><p>Scan the market for setups that match your rules instead of scrolling charts.</p></div>
       <div class="item"><h3>Build indicators with blocks</h3><p>Snap together conditions, inputs and signals visually to make a custom indicator. No code needed.</p></div>
       <div class="item"><h3>Full code when you want it</h3><p>Write advanced indicators and strategies in code, with Pine Script-style scripting and Python support for traders who want full control.</p></div>
       <div class="item"><h3>Convert between languages</h3><p>Bring an indicator you already have, such as Pine Script, and convert it to run in the terminal, or turn your blocks into code.</p></div>
+      <div class="item"><h3>Community</h3><p>Share indicators and setups with other traders, and learn how others use the tools.</p></div>
     </div>
   </section>
 
@@ -137,7 +154,7 @@ footer p+p{margin-top:8px}
   </section>
 
   <footer>
-    <p>Follow along on <a href="https://x.com/CryptoForgeTools">X (@CryptoForgeTools)</a> and YouTube.</p>
+    <p>Follow along on <a href="https://x.com/CryptoForgeTool">X (@CryptoForgeTool)</a> and YouTube.</p>
     <p>CFT Terminal is a software tool, not financial advice. Trading carries risk.</p>
   </footer>
 </div>
